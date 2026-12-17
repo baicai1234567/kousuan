@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="img-src 'self' data: blob: https://*.fbcontent.cn https://*.aliyuncs.com https://storage.googleapis.com; media-src 'self' data: blob: https://*.fbcontent.cn https://*.aliyuncs.com https://storage.googleapis.com;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FFF7EC">
+<title>看积说口诀 · 手机竖屏练习</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;background:#FFF7EC;color:#3B332E;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.screen{display:none;height:100vh;height:100dvh}
+.screen.active{display:flex;flex-direction:column}
+
+/* 首页 */
+#home.active{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.home-inner{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;gap:12px}
+.home-head{text-align:center;padding:4px 0 2px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:#C08054;background:#FDF0E2;border:1px solid #F6DEC7;padding:4px 12px;border-radius:99px}
+.home-head h1{font-size:30px;margin:10px 0 4px;letter-spacing:2px;font-weight:800}
+.home-head p{margin:0;font-size:13px;color:#9C8D82;letter-spacing:.5px}
+.card{background:#fff;border-radius:20px;padding:15px 16px;border:1px solid #F1E5D7;box-shadow:0 4px 14px rgba(207,170,130,.10)}
+.card-label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin-bottom:11px}
+.card-label .dot{width:7px;height:7px;border-radius:3px;background:#F0733F;flex:none}
+.card-label .tip{font-weight:500;font-size:11.5px;color:#A2938A;background:#FBF3E9;padding:2px 8px;border-radius:7px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tchip{font-size:15px;font-weight:600;padding:12px 0;border-radius:13px;border:2px solid #EFE2D4;background:#fff;color:#6B5E54;text-align:center;white-space:nowrap}
+.tchip.on{background:#F0733F;border-color:#F0733F;color:#fff}
+.tchip.all{grid-column:1/-1;border-style:dashed}
+.tchip.all.on{border-style:solid}
+.hint{font-size:12.5px;color:#9C8D82;line-height:1.55;margin-top:10px}
+.hint.small{font-size:12px;color:#AD9E94;margin-top:6px}
+.warn{font-size:12.5px;color:#C4611F;background:#FFF3E9;border-radius:10px;padding:7px 10px;margin-top:9px;line-height:1.5}
+.warn:empty{display:none}
+.srow{display:flex;align-items:center;gap:12px}
+.slider-col{flex:1;min-width:0}
+.sval{flex:none;min-width:74px;text-align:center;background:#FFF3E9;border-radius:13px;padding:6px 8px;color:#F0733F;font-weight:800;font-size:23px;font-variant-numeric:tabular-nums;line-height:1.15}
+.sval span{font-size:12px;color:#C08054;margin-left:2px;font-weight:700}
+.sends{display:flex;justify-content:space-between;font-size:11.5px;color:#B3A59A;margin-top:2px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:transparent;display:block}
+input[type=range]:focus{outline:none}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#F0733F 0,#F0733F var(--p,50%),#EFE2D4 var(--p,50%),#EFE2D4 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:4px solid #F0733F;margin-top:-10px;box-shadow:0 2px 7px rgba(190,120,80,.32)}
+input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:#EFE2D4}
+input[type=range]::-moz-range-progress{height:12px;border-radius:99px;background:#F0733F}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #F0733F}
+input[type=range].teal::-webkit-slider-runnable-track{background:linear-gradient(90deg,#2E9E8F 0,#2E9E8F var(--p,50%),#EFE2D4 var(--p,50%),#EFE2D4 100%)}
+input[type=range].teal::-webkit-slider-thumb{border-color:#2E9E8F}
+input[type=range].teal::-moz-range-progress{background:#2E9E8F}
+input[type=range].teal::-moz-range-thumb{border-color:#2E9E8F}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.swtxt{font-size:12.5px;color:#9C8D82;margin-top:3px}
+.switch{width:58px;height:34px;border-radius:99px;border:none;background:#E6D9CB;position:relative;transition:background .18s;flex:none;padding:0}
+.switch span{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.switch.on{background:#2E9E8F}
+.switch.on span{left:28px}
+.start-btn{font-size:21px;font-weight:800;letter-spacing:3px;color:#fff;background:linear-gradient(180deg,#F5824F,#ED6A34);border:none;border-radius:18px;padding:17px 20px;width:100%;margin-top:4px;box-shadow:0 8px 20px rgba(237,106,52,.3)}
+.start-btn:active{transform:scale(.985)}
+.start-btn:disabled{background:#E5D9CC;box-shadow:none}
+
+/* 练习页 */
+.play{height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 16px);max-width:520px;margin:0 auto;width:100%}
+.top{display:flex;align-items:center;gap:10px;flex:none}
+.pill{border:1.5px solid #EFE2D4;background:#fff;color:#6B5E54;font-size:13px;font-weight:700;border-radius:11px;padding:8px 11px;line-height:1;white-space:nowrap}
+.pill:active{background:#FBF3E9}
+.qprog{flex:1;min-width:0}
+.qtext{font-size:13px;font-weight:700;color:#6B5E54;text-align:center;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.pbar{height:6px;border-radius:99px;background:#F3E7D9;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:#F0733F;border-radius:99px;transition:width .25s ease}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:6px 0}
+.product{font-size:clamp(132px,46vw,300px);line-height:.9;font-weight:800;color:#F0733F;font-variant-numeric:tabular-nums;letter-spacing:-.03em;user-select:none;transition:font-size .18s ease;text-align:center}
+.stage.revealed .product{font-size:60px}
+.ring-wrap{width:112px;height:112px;position:relative;flex:none}
+.stage.revealed .ring-wrap{display:none}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring-bg{fill:none;stroke:#F1E4D5;stroke-width:9}
+.ring-fg{fill:none;stroke:#2E9E8F;stroke-width:9;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:#3B332E;font-variant-numeric:tabular-nums}
+.ring-num.hot{color:#E03B2F}
+.answer{display:none;flex-direction:column;align-items:center;gap:9px;width:100%}
+.stage.revealed .answer{display:flex}
+.kou-list{display:flex;flex-direction:column;gap:9px;align-items:center;width:100%}
+.kcard{font-size:34px;font-weight:800;color:#1F7F72;background:#DFF3EF;border-radius:16px;padding:9px 20px;letter-spacing:.04em;white-space:nowrap}
+.kou-list.single .kcard{font-size:40px;padding:12px 26px}
+.bottom{flex:none;min-height:40px;display:flex;align-items:center;justify-content:center}
+.thinking-tip{font-size:14px;color:#A2938A;font-weight:700;letter-spacing:.5px;text-align:center}
+
+/* 结束页 */
+#end.active{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.end-inner{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:12px}
+.end-card{background:#fff;border-radius:24px;padding:22px 18px;border:1px solid #F1E5D7;box-shadow:0 10px 26px rgba(207,170,130,.16);text-align:center}
+.end-card h2{margin:0 0 4px;font-size:25px;letter-spacing:2px}
+.end-sub{margin:0 0 14px;font-size:12.5px;color:#9C8D82}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#FCF6EE;border-radius:13px;padding:10px 4px}
+.stat b{display:block;font-size:22px;color:#F0733F;font-variant-numeric:tabular-nums;line-height:1.25}
+.stat span{font-size:11px;color:#9C8D82;font-weight:600}
+.sec-title{font-size:13px;font-weight:800;color:#6B5E54;margin:2px 2px 10px;display:flex;align-items:center;gap:7px}
+.sec-title .dot{width:7px;height:7px;border-radius:3px;background:#2E9E8F;flex:none}
+.end-products{display:flex;flex-wrap:wrap;gap:7px}
+.pchip{display:inline-flex;align-items:center;justify-content:center;min-width:2.5em;padding:8px 9px;border-radius:10px;background:#FFF1E6;color:#E06A34;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.pchip.two{background:#DFF3EF;color:#1F7F72}
+.legend{font-size:11.5px;color:#AD9E94;line-height:1.5;margin-top:9px}
+.end-progress{font-size:13px;color:#6B5E54;font-weight:700;background:#FBF3E9;border-radius:12px;padding:12px;text-align:center}
+.end-actions{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.ebtn{font-size:17px;font-weight:800;letter-spacing:2px;border-radius:16px;padding:16px 20px;border:2px solid transparent;width:100%}
+.ebtn.primary{background:linear-gradient(180deg,#F5824F,#ED6A34);color:#fff;box-shadow:0 6px 16px rgba(237,106,52,.28)}
+.ebtn.ghost{background:#fff;color:#6B5E54;border-color:#EFE2D4}
+@media (max-height:640px){
+  .product{font-size:clamp(110px,38vw,240px)}
+  .ring-wrap{width:92px;height:92px}
+  .ring-num{font-size:38px}
+  .kcard{font-size:29px;padding:7px 16px}
+  .kou-list.single .kcard{font-size:34px}
+}
+</style>
+<script type="application/json" id="fx-resource-config" data-fx-resource-runtime="2">{"chatId":"202AF5858531EB6B01E724B3E7BB4D02","env":"online","onlineUrl":"https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/document/4N3V2bXztXW8vYMGcgBB3Q.html","resourceId":"0D820539A4752FBB420C9A86AEA8982D"}</script><script async src="https://www.feixianglaoshi.com/resource-runtime/v2.js" data-fx-resource-runtime="2"></script></head>
+<body>
+
+<section class="screen active" id="home">
+  <div class="home-inner">
+    <div class="home-head">
+      <div class="badge">手机竖屏练习</div>
+      <h1>看积说口诀</h1>
+      <p>二年级 · 表内乘法 · 看到数字就大声说口诀</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>口诀范围<span class="tip">可多选</span></div>
+      <div class="tgrid" id="tgrid"></div>
+      <div class="hint" id="poolHint"></div>
+      <div class="warn" id="warnHint"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>每组题目数量<span class="tip">左右拖动</span></div>
+      <div class="srow">
+        <div class="slider-col">
+          <input type="range" id="groupSize" min="0" max="36" step="1" value="10" aria-label="每组题目数量">
+          <div class="sends"><span>0 题</span><span>36 题</span></div>
+        </div>
+        <div class="sval"><b id="gsVal">10</b><span>题</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>思考时长<span class="tip">左右拖动</span></div>
+      <div class="srow">
+        <div class="slider-col">
+          <input type="range" class="teal" id="thinkTime" min="0" max="10" step="1" value="4" aria-label="思考时长">
+          <div class="sends"><span>0 秒</span><span>10 秒</span></div>
+        </div>
+        <div class="sval"><b id="ttVal">4</b><span>秒</span></div>
+      </div>
+      <div class="hint small">单句口诀用这里的秒数，对应两句口诀的题目自动增加 3 秒</div>
+    </div>
+
+    <div class="card">
+      <div class="swrow">
+        <div>
+          <div class="card-label" style="margin-bottom:2px"><span class="dot"></span>语音朗读</div>
+          <div class="swtxt">出示积时朗读这个数字</div>
+        </div>
+        <button class="switch on" id="voiceToggle" aria-pressed="true" aria-label="语音朗读"><span></span></button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn">开始练习</button>
+  </div>
+</section>
+
+<section class="screen" id="play">
+  <div class="play">
+    <div class="top">
+      <button class="pill" id="exitBtn">退出</button>
+      <div class="qprog">
+        <div class="qtext" id="qText">第 1 / 10 题</div>
+        <div class="pbar"><i id="pfill"></i></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="product" id="productNum">12</div>
+      <div class="ring-wrap" id="ringWrap">
+        <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52" /><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" /></svg>
+        <div class="ring-num" id="timerNum">4</div>
+      </div>
+      <div class="answer">
+        <div class="kou-list" id="kouList"></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="thinking-tip">看到数字，大声说出对应的乘法口诀</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="end">
+  <div class="end-inner">
+    <div class="end-card">
+      <h2>本组练习完成</h2>
+      <p class="end-sub">这一组出现的积，绿色的是两句口诀的题目</p>
+      <div class="stats">
+        <div class="stat"><b id="endCount">10</b><span>本组题数</span></div>
+        <div class="stat"><b id="endMulti">2</b><span>两句口诀</span></div>
+        <div class="stat"><b id="endRounds">1</b><span>已练组数</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span class="dot"></span>本组出现的积</div>
+      <div class="end-products" id="endProducts"></div>
+      <div class="legend">橙色：一句口诀　绿色：两句口诀</div>
+    </div>
+
+    <div class="end-progress" id="endProgress"></div>
+
+    <div class="end-actions">
+      <button class="ebtn primary" id="againBtn">再练一组</button>
+      <button class="ebtn ghost" id="homeBtn">返回首页修改设置</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+var AUDIO_MAP = {"1": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/PAdUnnRrFAX7RPiCH5c3dV.mp3", "2": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/uphT4z6WDs7CTxzN7PJtg6.mp3", "3": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/VwXZZDRj9f5cN9R9khtee9.mp3", "4": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/CJ5ZFAVqUAq3SFPV2dPSj6.mp3", "5": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/aBrWMzEq6Fgu73HyYuVnta.mp3", "6": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/VBskcrNUPBz3Bw9PdgFDcT.mp3", "7": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/KJnE8CKu4QkLWDvCixZKgH.mp3", "8": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/ZwzpoMfK5Q7vwoWCUmoqxN.mp3", "9": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/CnuNp4bzhRSVZRWUgQSET2.mp3", "10": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/DYNoCGspx4FgHA3Fbt2euF.mp3", "12": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/5kDEW5czS3pNWFGt2hnCx2.mp3", "14": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/8CwX6JKfRmDeb9yfUxPdKk.mp3", "15": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/KgYWwuD3oWrudeC6qnpcP7.mp3", "16": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/bTiyHrPqnwZZtVeX3tEfie.mp3", "18": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/oGndh7LHQEL2aLuVmiW3c5.mp3", "20": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/VsaYB9kg6fFeX9Z3yyWTrJ.mp3", "21": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/ADDBC9ZFj4987fPwy2XRUG.mp3", "24": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/kYYuDC43uQg6NUg4JhcDGi.mp3", "25": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/YfvteeW4dAuX98xvtN5gsV.mp3", "27": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/YTKaEQkRuKHvjnMNGEWp79.mp3", "28": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/uDnzdvaQdD7zEQc4tsxDRj.mp3", "30": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/nbiKJuPLGRABtpLW75y7dP.mp3", "32": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/t7kQZBHcpCzcVsmPY2Cb3K.mp3", "35": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/echWuP8fjPetXKmB7v9jAS.mp3", "36": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/EQ3ijXeauXu25VWEdVx25D.mp3", "40": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/cRUaSDXoLbyhc8hHMNZdtH.mp3", "42": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/S3QarxkResEsDpaivAKsqe.mp3", "45": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/GS8akek7CUeqaUKbe54tKn.mp3", "48": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/E8EfdGsjiH47LAswQczyYn.mp3", "49": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/nwsqadwYd8fWJabuw4eX6o.mp3", "54": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/abvhNuKNAzGbFJrDVVbKaC.mp3", "56": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/aszDrJ9Grs44HejuWfY7c4.mp3", "63": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/f9ajnDqw3hxzYYoPx2MDxF.mp3", "64": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/nVMWZCTaDZRBvtXskqnUHV.mp3", "72": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/VxqBjHneSvNKGCb23cwWXA.mp3", "81": "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/4bn3hLPATLgFTpG9FwbL8i.mp3"};
+
+var CN=['零','一','二','三','四','五','六','七','八','九'];
+function cnNum(n){
+  if(n<10) return CN[n];
+  var t=Math.floor(n/10), r=n%10;
+  return (t===1?'十':CN[t]+'十')+(r?CN[r]:'');
+}
+function koujue(a,b){
+  var v=a*b;
+  var tail = v<10 ? '得'+CN[v] : (v===10 ? '一十' : cnNum(v));
+  return CN[a]+CN[b]+tail;
+}
+var PAIRS=[];
+for(var a=1;a<=9;a++){ for(var b=a;b<=9;b++){ PAIRS.push({a:a,b:b,v:a*b}); } }
+
+function buildPool(sel){
+  var map={};
+  for(var i=0;i<PAIRS.length;i++){
+    var p=PAIRS[i];
+    if(!sel.has(p.a) && !sel.has(p.b)) continue;
+    if(!map[p.v]) map[p.v]=[];
+    map[p.v].push(p);
+  }
+  var out=[];
+  Object.keys(map).forEach(function(k){
+    var ps=map[k];
+    out.push({v:parseInt(k,10), kou:ps.map(function(p){return koujue(p.a,p.b);}), k:ps.length});
+  });
+  out.sort(function(x,y){return x.v-y.v;});
+  return out;
+}
+
+var S={
+  sel:new Set([1,2,3,4,5,6,7,8,9]),
+  groupSize:10, think:4, voice:true,
+  round:new Set(), counts:{}, group:[], idx:0, groupsDone:0
+};
+
+function $(id){return document.getElementById(id);}
+function shuffle(arr){
+  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
+  return arr;
+}
+
+/* 首页 */
+var tgrid=$('tgrid');
+(function(){
+  var h='';
+  for(var t=1;t<=9;t++) h+='<button class="tchip" data-t="'+t+'">'+t+'的口诀</button>';
+  h+='<button class="tchip all" data-t="all">全部口诀</button>';
+  tgrid.innerHTML=h;
+})();
+tgrid.addEventListener('click',function(e){
+  var btn=e.target.closest?e.target.closest('.tchip'):null;
+  if(!btn) return;
+  var t=btn.getAttribute('data-t');
+  if(t==='all'){
+    if(S.sel.size===9) S.sel.clear();
+    else S.sel=new Set([1,2,3,4,5,6,7,8,9]);
+  }else{
+    var n=parseInt(t,10);
+    if(S.sel.has(n)) S.sel.delete(n); else S.sel.add(n);
+  }
+  syncChips(); updateHints();
+});
+function syncChips(){
+  var cs=tgrid.querySelectorAll('.tchip');
+  for(var i=0;i<cs.length;i++){
+    var c=cs[i], t=c.getAttribute('data-t');
+    if(t==='all') c.classList.toggle('on', S.sel.size===9);
+    else c.classList.toggle('on', S.sel.has(parseInt(t,10)));
+  }
+}
+
+var gsEl=$('groupSize'), ttEl=$('thinkTime');
+function paint(el){
+  var min=parseFloat(el.min), max=parseFloat(el.max), v=parseFloat(el.value);
+  el.style.setProperty('--p', ((v-min)/(max-min)*100)+'%');
+}
+gsEl.addEventListener('input',function(){
+  S.groupSize=parseInt(gsEl.value,10)||0;
+  $('gsVal').textContent=S.groupSize; paint(gsEl); updateHints();
+});
+ttEl.addEventListener('input',function(){
+  S.think=parseInt(ttEl.value,10)||0;
+  $('ttVal').textContent=S.think; paint(ttEl); updateHints();
+});
+var voiceBtn=$('voiceToggle');
+voiceBtn.addEventListener('click',function(){
+  S.voice=!S.voice;
+  voiceBtn.classList.toggle('on',S.voice);
+  voiceBtn.setAttribute('aria-pressed',S.voice?'true':'false');
+  if(!S.voice) stopAudio();
+});
+
+function updateHints(){
+  var pool=buildPool(S.sel);
+  var multi=pool.filter(function(p){return p.k>1;}).length;
+  var total=pool.length, n=S.groupSize;
+
+  $('poolHint').textContent = total
+    ? '已选 '+S.sel.size+' 组口诀，共 '+total+' 个不同的积'+(multi?'，其中 '+multi+' 个对应两句口诀':'')
+    : '请至少选择一组口诀';
+
+  var w=[], block=false;
+  if(!total){ w.push('请至少选择一组口诀'); block=true; }
+  if(n<1){ w.push('每组题目数量至少调到 1 题'); block=true; }
+  if(total && n>=1){
+    if(total<n) w.push('当前范围只有 '+total+' 个积，每组将按 '+total+' 题出题');
+    else if(n===total) w.push('本组会把当前范围的 '+total+' 个积全部出完，不重复');
+    if(n===10 && total>=10){
+      if(multi===0) w.push('当前范围没有两句口诀的积');
+      else if(multi===1) w.push('两句口诀的积只有 1 个');
+      else w.push('本组随机穿插 2 题两句口诀');
+    }
+  }
+  $('warnHint').textContent=w.join('　·　');
+  $('startBtn').disabled=block;
+}
+
+/* 抽题 */
+function rankList(arr){
+  var unseen=[],seen=[];
+  for(var i=0;i<arr.length;i++){
+    if(S.round.has(arr[i].v)) seen.push(arr[i]); else unseen.push(arr[i]);
+  }
+  shuffle(unseen);
+  seen.sort(function(x,y){return (S.counts[x.v]||0)-(S.counts[y.v]||0);});
+  return unseen.concat(seen);
+}
+function pickGroup(pool,n){
+  var size=Math.min(n,pool.length);
+  var multi=pool.filter(function(p){return p.k>1;});
+  var single=pool.filter(function(p){return p.k===1;});
+  var needMulti=0;
+  if(n===10) needMulti=Math.min(2,multi.length);
+  else if(multi.length>0) needMulti=(Math.random()<0.5)?1:0;
+  needMulti=Math.min(needMulti,size);
+
+  var g=rankList(multi).slice(0,needMulti).concat(rankList(single).slice(0,size-needMulti));
+  g=g.slice(0,size);
+  if(g.length<size){
+    var picked={};
+    g.forEach(function(p){picked[p.v]=1;});
+    g=g.concat(rankList(pool.filter(function(p){return !picked[p.v];})).slice(0,size-g.length));
+  }
+  g=shuffle(g);
+  if(n===10 && needMulti>0){
+    var ends=[0,g.length-1];
+    for(var e=0;e<ends.length;e++){
+      var pos=ends[e];
+      if(g[pos]&&g[pos].k>1){
+        for(var i=1;i<g.length-1;i++){
+          if(g[i].k===1){ var tmp=g[pos]; g[pos]=g[i]; g[i]=tmp; break; }
+        }
+      }
+    }
+  }
+  return g;
+}
+
+/* 语音 */
+var audioCache={}, playingAudio=null;
+function preloadAudio(pool){
+  pool.forEach(function(p){
+    if(audioCache[p.v]||!AUDIO_MAP[p.v]) return;
+    var au=new Audio(AUDIO_MAP[p.v]); au.preload='auto'; audioCache[p.v]=au;
+  });
+}
+function stopAudio(){
+  if(playingAudio){ try{playingAudio.pause();playingAudio.currentTime=0;}catch(e){} playingAudio=null; }
+  if(window.speechSynthesis){ try{speechSynthesis.cancel();}catch(e){} }
+}
+function speak(v){
+  if(!S.voice) return;
+  stopAudio();
+  var au=audioCache[v];
+  if(au){
+    try{au.currentTime=0;}catch(e){}
+    playingAudio=au;
+    var pr=au.play();
+    if(pr&&pr.catch) pr.catch(function(){ttsSpeak(v);});
+    return;
+  }
+  ttsSpeak(v);
+}
+function ttsSpeak(v){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return;
+  try{
+    var u=new SpeechSynthesisUtterance(String(v));
+    u.lang='zh-CN'; u.rate=1.6; u.pitch=1.05;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* 流程 */
+var rafId=null, guardTimer=null, nextTimer=null;
+var RING_C=326.7;
+
+function startGroup(){
+  var pool=buildPool(S.sel);
+  if(!pool.length || S.groupSize<1) return;
+  if(S.round.size>=pool.length){ S.round=new Set(); S.counts={}; }
+  S.group=pickGroup(pool,S.groupSize);
+  for(var i=0;i<S.group.length;i++){
+    var v=S.group[i].v;
+    S.round.add(v);
+    S.counts[v]=(S.counts[v]||0)+1;
+  }
+  S.idx=0; S.groupsDone++;
+  preloadAudio(pool);
+  show('play');
+  renderQ(S.group[0]);
+}
+
+function show(name){
+  ['home','play','end'].forEach(function(id){ $(id).classList.toggle('active', id===name); });
+  if(name!=='play'){
+    if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
+    if(guardTimer){ clearTimeout(guardTimer); guardTimer=null; }
+    if(nextTimer){ clearTimeout(nextTimer); nextTimer=null; }
+    stopAudio();
+  }
+}
+
+function renderQ(q){
+  clearTimeout(nextTimer); nextTimer=null;
+  $('qText').textContent='第 '+(S.idx+1)+' / '+S.group.length+' 题';
+  $('pfill').style.width=(S.idx/S.group.length*100)+'%';
+
+  $('stage').classList.remove('revealed');
+  $('productNum').textContent=q.v;
+  $('kouList').innerHTML='';
+
+  var dur=S.think+(q.k>1?3:0);
+  $('timerNum').textContent=dur;
+  $('timerNum').classList.toggle('hot', dur>0 && dur<=3);
+  $('ringFg').style.strokeDashoffset='0';
+
+  speak(q.v);
+
+  if(dur<=0){
+    guardTimer=setTimeout(function(){ guardTimer=null; reveal(q); }, 700);
+  }else{
+    countdown(dur,function(){ reveal(q); });
+  }
+}
+
+function countdown(sec, done){
+  if(rafId) cancelAnimationFrame(rafId);
+  var durMs=sec*1000, t0=performance.now(), last=sec;
+  function loop(now){
+    var remain=durMs-(now-t0);
+    if(remain<0) remain=0;
+    $('ringFg').style.strokeDashoffset=String(RING_C*(1-remain/durMs));
+    var shown=Math.ceil(remain/1000);
+    if(shown!==last){
+      last=shown;
+      $('timerNum').textContent=shown;
+      $('timerNum').classList.toggle('hot', shown<=3);
+    }
+    if(remain<=0){ rafId=null; done(); return; }
+    rafId=requestAnimationFrame(loop);
+  }
+  rafId=requestAnimationFrame(loop);
+}
+
+function reveal(q){
+  $('stage').classList.add('revealed');
+  var list=$('kouList');
+  list.className='kou-list'+(q.k===1?' single':'');
+  list.innerHTML=q.kou.map(function(k){return '<div class="kcard">'+k+'</div>';}).join('');
+  nextTimer=setTimeout(function(){
+    nextTimer=null;
+    S.idx++;
+    $('pfill').style.width=(S.idx/S.group.length*100)+'%';
+    if(S.idx>=S.group.length) showEnd();
+    else renderQ(S.group[S.idx]);
+  },2000);
+}
+
+/* 结束页 */
+function showEnd(){
+  var pool=buildPool(S.sel), g=S.group;
+  var multiCount=g.filter(function(p){return p.k>1;}).length;
+  $('endCount').textContent=g.length;
+  $('endMulti').textContent=multiCount;
+  $('endRounds').textContent=S.groupsDone;
+  $('endProducts').innerHTML=g.map(function(p){
+    return '<span class="pchip'+(p.k>1?' two':'')+'">'+p.v+'</span>';
+  }).join('');
+  var left=Math.max(0,pool.length-S.round.size);
+  $('endProgress').textContent='本轮已出题 '+S.round.size+' 个，还剩 '+left+' 个积未出现'+(left===0?'（下一组开启新一轮去重）':'');
+  show('end');
+}
+
+$('startBtn').addEventListener('click',function(){
+  if(!S.sel.size || S.groupSize<1) return;
+  S.round=new Set(); S.counts={}; S.groupsDone=0;
+  startGroup();
+});
+$('againBtn').addEventListener('click',function(){ startGroup(); });
+$('homeBtn').addEventListener('click',function(){ show('home'); updateHints(); });
+$('exitBtn').addEventListener('click',function(){ show('home'); updateHints(); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden) stopAudio(); });
+
+syncChips(); paint(gsEl); paint(ttEl); updateHints();
+})();
+</script>
+</body>
+</html>
